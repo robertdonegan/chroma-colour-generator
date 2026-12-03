@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+# Jacobs Chronos is proprietary and must never be committed
+*Chronos*
