@@ -37,6 +37,12 @@ function reducer(h, a) {
   const merge = a.key && a.key === h.key && a.at - h.at < 800;
   return { past: merge ? h.past : [...h.past, h.now].slice(-LIMIT), now, future: [], key: a.key || null, at: a.at };
 }
+// A link may name a view, alone ("#view=neutrals") or after a palette.
+const viewIn = (hash) => {
+  const v = new URLSearchParams(String(hash).replace(/^#/, '')).get('view');
+  return MODES.some((m) => m[0] === v) ? v : null;
+};
+const onlyView = (hash) => !!viewIn(hash) && !new URLSearchParams(String(hash).replace(/^#/, '')).has('a');
 const start = () => ({ past: [], now: fromHash(window.location.hash) || DEFAULTS, future: [], key: null, at: 0 });
 
 const theme0 = () => document.documentElement.dataset.theme || 'light';
@@ -67,7 +73,7 @@ function Handle({ side, width, onWidth }) {
 export default function App() {
   const [h, dispatch] = useReducer(reducer, null, start);
   const state = h.now;
-  const [mode, setMode] = useState('build');
+  const [mode, setMode] = useState(() => viewIn(window.location.hash) || 'build');
   const [selected, setSelected] = useState(0);
   const [floodPick, setFloodPick] = useState(null);
   const [active, setActive] = useState(null);
@@ -77,7 +83,7 @@ export default function App() {
   const [compare, setCompare] = useState('ramp:blue');
   const [theme, setTheme] = useState(theme0);
   const [toast, setToast] = useState(null);
-  const [badLink, setBadLink] = useState(() => window.location.hash.length > 2 && !fromHash(window.location.hash));
+  const [badLink, setBadLink] = useState(() => window.location.hash.length > 2 && !fromHash(window.location.hash) && !onlyView(window.location.hash));
   const [left, setLeft] = useState(() => !mq('(max-width: 1023px)'));
   const [right, setRight] = useState(() => !mq('(max-width: 1279px)'));
   const [lw, setLw] = useState(288);
@@ -110,16 +116,18 @@ export default function App() {
   // Browsers throttle history writes and some throw past the limit, so write once things settle.
   useEffect(() => {
     const t = setTimeout(() => {
-      try { window.history.replaceState(null, '', toHash(state)); } catch { /* the link is a convenience */ }
+      try { window.history.replaceState(null, '', toHash(state) + (mode === 'build' ? '' : '&view=' + mode)); } catch { /* the link is a convenience */ }
     }, 300);
     return () => clearTimeout(t);
-  }, [state]);
+  }, [state, mode]);
 
   useEffect(() => {
     const onHash = () => {
       const next = fromHash(window.location.hash);
-      setBadLink(!next && window.location.hash.length > 2);
+      const view = viewIn(window.location.hash);
+      setBadLink(!next && !view && window.location.hash.length > 2);
       if (next) update(next);
+      if (view) setMode(view);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
