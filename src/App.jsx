@@ -39,7 +39,7 @@ function reducer(h, a) {
 }
 const start = () => ({ past: [], now: fromHash(window.location.hash) || DEFAULTS, future: [], key: null, at: 0 });
 
-const theme0 = () => document.documentElement.dataset.theme || 'system';
+const theme0 = () => document.documentElement.dataset.theme || 'light';
 const mq = (q) => typeof matchMedia === 'function' && matchMedia(q).matches;
 
 /** Drag handle for a docked panel: 180–520px, double-click or Home resets. */
@@ -127,8 +127,12 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('flood-theme', theme); } catch { /* private mode */ }
   }, [theme]);
+  // Saved only when chosen, so the light default stays a default.
+  const chooseTheme = (t) => {
+    setTheme(t);
+    try { localStorage.setItem('flood-colour-theme', t); } catch { /* private mode */ }
+  };
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -178,7 +182,7 @@ export default function App() {
         <button className="ib" title="Undo (⌘Z)" aria-label="Undo" disabled={!h.past.length} onClick={() => dispatch({ type: 'undo' })}><Icon name="undo" /></button>
         <button className="ib" title="Redo (⇧⌘Z)" aria-label="Redo" disabled={!h.future.length} onClick={() => dispatch({ type: 'redo' })}><Icon name="redo" /></button>
         <button className="btn" onClick={share}><Icon name="share" /><span className="hide-s">Copy link</span></button>
-        <Segmented label="Theme" value={theme} onChange={setTheme} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]} />
+        <Segmented label="Theme" value={theme} onChange={chooseTheme} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]} />
         <button className="ib" title="Show or hide the details panel" aria-label="Details panel" aria-expanded={right} onClick={() => setRight(!right)}><Icon name="datatable" /></button>
       </header>
 

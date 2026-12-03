@@ -30,8 +30,13 @@ npm test        # colour maths, APCA reference values, fuzzed inputs, links
 npm run build   # static files in dist/
 ```
 
-Node 20.19 or newer. `.github/workflows/pages.yml` publishes to GitHub Pages once Settings → Pages → Source is
-set to "GitHub Actions".
+Node 20.19 or newer. The app opens in light. A theme you pick is remembered.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` tests, builds and publishes `dist/` on every push to `main`. It needs
+Settings → Pages → Build and deployment → Source set to **GitHub Actions**. "Deploy from a branch" serves the
+unbuilt source, which shows a blank page.
 
 ## Where things are
 

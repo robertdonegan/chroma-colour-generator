@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { lchSeries, PlaneChart, StepChart } from '../components/charts.jsx';
-import { paint, Select } from '../components/ui.jsx';
+import { Icon, paint, Select } from '../components/ui.jsx';
 import { nearest } from '../lib/flood-parse.js';
 import { FLOOD } from '../lib/flood.js';
 import { evenness, generate, neighbours, SPACES } from '../lib/palette.js';
@@ -21,6 +21,7 @@ function CompareRow({ name, note, colours, labs, onPick, active }) {
     <tr className={active ? 'is-selected' : ''}>
       <th scope="row">
         {onPick ? <button className="link link--plain" aria-pressed={active} onClick={onPick}>{name}</button> : name}
+        {active && <Icon name="check" small />}
         <span className="cap">{note}</span>
       </th>
       <td className="cmp"><div className="mini-strip">{colours.map((c, i) => <span key={i} style={{ background: c }} />)}</div></td>

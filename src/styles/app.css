@@ -191,8 +191,11 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--action-primary
 .table .group th { padding-top: var(--spacing-m); border-top: 1px solid var(--border-primary); font-weight: var(--fw-medium); color: var(--text-secondary); }
 .table tfoot { border-top: 1px solid var(--border-primary); }
 .table .cmp { width: 60%; }
-.table tr.is-selected > * { background: var(--surface-selected); color: var(--text-on-selected); }
-.table tr.is-selected .cap, .table tr.is-selected .icon { color: inherit; }
+/* Rows that hold palette swatches are selected in grey: a blue row changes how the colours beside it look.
+   Medium weight (and a tick in Compare) is the second signal. */
+.table tr.is-selected > * { background: var(--surface-4); }
+.table tr.is-selected .cap { color: var(--text-secondary); }
+.table tr.is-selected > :first-child { font-weight: var(--fw-medium); }
 .table tr.is-active > * { background: var(--surface-hover); }
 .table--data tbody tr { cursor: pointer; }
 .table--data td { white-space: nowrap; }
