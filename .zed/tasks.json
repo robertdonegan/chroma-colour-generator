@@ -1,0 +1,12 @@
+// Run from Zed: cmd-shift-p → "task: spawn" (or alt-shift-t), then pick a task.
+// Loads nvm first (if installed), so Node is found even when Zed starts without your shell profile.
+[
+  {
+    "label": "Flood colour generator: dev",
+    "command": "[ -s \"$HOME/.nvm/nvm.sh\" ] && . \"$HOME/.nvm/nvm.sh\"; npm run dev",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]

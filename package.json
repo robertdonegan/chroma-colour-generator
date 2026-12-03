@@ -1,0 +1,28 @@
+{
+  "name": "flood-colour-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OKLCH-first colour palette generator for the Flood Intelligence suite, with APCA and WCAG 2 checks.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

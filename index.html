@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="OKLCH-first colour palette generator for the Flood Intelligence suite, with APCA and WCAG 2 checks." />
+    <title>Flood colour generator</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('flood-theme') || 'system'; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
