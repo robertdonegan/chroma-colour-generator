@@ -156,7 +156,9 @@ describe('flood tokens and export', () => {
   const f = parseFlood(css);
   it('reads the full system', () => {
     expect(f.ramps.map((r) => r.steps.length)).toEqual([12, 12, 12, 12, 12, 12]);
-    expect(f.brand.every((r) => r.steps.length === 4)).toBe(true);
+    expect(f.brand.map((r) => r.steps.length)).toEqual([4, 4, 4, 4, 4, 4, 6]);
+    expect(preset('neutral').anchors).toEqual(['#333333', '#999999', '#C8C8C8', '#E5E5E5', '#F3F3F3', '#FAFAFA']);
+    expect(preset('neutral').group).toBe(preset('blue').group);
     expect(f.dataviz.length).toBeGreaterThan(25);
     expect(nearest(c.parseColor('#55C7FF'), f.all).name).toBe('--ui-blue-500');
   });

@@ -16,7 +16,7 @@ method in the "Creating data vis colour palettes" presentation.
 - **Finalised Flood steps.** Every ramp, data-vis family, brand and neutral colour, read live from `tokens.css`,
   with the same checks and the dark-mode mirror. Ramps open in the generator unchanged.
 - **Neutrals.** The well, shell, dividers, text and selection roles in dark and light, read live from `tokens.css` and
-  measured on the shell and on the hardest surface. Six interface examples show them in use, dark beside light.
+  measured on the shell and on the hardest surface. Six interface examples let you try them in use, dark beside light.
 - **Adjust by eye.** Nudge one step in L, C or H, or swap it for the nearest Flood step. Undo and redo throughout.
 - **Export.** CSS with P3 and hex fallbacks, design tokens JSON, hex, OKLCH, CSV. The URL holds the whole palette.
 - **Old links work.** Paste the part of a Chroma.js helper link after `#` on to this app's address.

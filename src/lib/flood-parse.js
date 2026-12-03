@@ -39,6 +39,11 @@ export function parseFlood(css) {
     steps: [1, 2, 3, 4].map((p) => [p, resolve(`--brand-${id}-p${p}`)]).filter(([, h]) => h)
       .map(([p, h]) => step(`--brand-${id}-p${p}`, h, `P${p}`)),
   }));
+  brand.push({
+    id: 'neutral', label: 'Neutral',
+    steps: [1, 2, 3, 4, 5, 6].map((n) => [n, resolve(`--brand-neutral-n${n}`)]).filter(([, h]) => h)
+      .map(([n, h]) => step(`--brand-neutral-n${n}`, h, `N${n}`)),
+  });
 
   const fams = {};
   for (const k of Object.keys(raw)) {

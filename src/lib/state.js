@@ -24,15 +24,20 @@ const NEUTRAL = [
   id, group: 'Neutrals', label, anchors: r.steps.map((s) => s.hex), steps: r.steps.length, settings: EXACT,
 }));
 
+const BRAND_NEUTRAL = FLOOD.brand.filter((r) => r.id === 'neutral' && r.steps.length > 1).map((r) => ({
+  id: 'neutral', group: 'Jacobs brand colours', label: 'Neutral  N1 → N6', anchors: r.steps.map((s) => s.hex),
+}));
+
 export const PRESETS = [
   ...FINALISED,
   ...NEUTRAL,
-  { id: 'blue', group: 'Jacobs brand P colours', label: 'Blue  P4 → P1 → P2 → P3', anchors: ['#001E55', '#231EDC', '#0A7DFF', '#5AE6FF'] },
-  { id: 'purple', group: 'Jacobs brand P colours', label: 'Purple  P4 → P1 → P2 → P3', anchors: ['#460F32', '#6F006E', '#A800A8', '#D7A5F5'] },
-  { id: 'red', group: 'Jacobs brand P colours', label: 'Red  P4 → P1 → P2 → P3', anchors: ['#690A28', '#D72850', '#FF465F', '#FF9191'] },
-  { id: 'yellow', group: 'Jacobs brand P colours', label: 'Yellow  P4 → P1 → P2 → P3', anchors: ['#C05C27', '#FFA014', '#FFB41E', '#FFDC78'] },
-  { id: 'orange', group: 'Jacobs brand P colours', label: 'Orange  P4 → P1 → P2 → P3', anchors: ['#922700', '#FF6100', '#FF8600', '#FFCA8F'] },
-  { id: 'green', group: 'Jacobs brand P colours', label: 'Green  P4 → P1 → P2 → P3', anchors: ['#036949', '#007D55', '#0AD287', '#78FAC8'] },
+  { id: 'blue', group: 'Jacobs brand colours', label: 'Blue  P4 → P1 → P2 → P3', anchors: ['#001E55', '#231EDC', '#0A7DFF', '#5AE6FF'] },
+  { id: 'purple', group: 'Jacobs brand colours', label: 'Purple  P4 → P1 → P2 → P3', anchors: ['#460F32', '#6F006E', '#A800A8', '#D7A5F5'] },
+  { id: 'red', group: 'Jacobs brand colours', label: 'Red  P4 → P1 → P2 → P3', anchors: ['#690A28', '#D72850', '#FF465F', '#FF9191'] },
+  { id: 'yellow', group: 'Jacobs brand colours', label: 'Yellow  P4 → P1 → P2 → P3', anchors: ['#C05C27', '#FFA014', '#FFB41E', '#FFDC78'] },
+  { id: 'orange', group: 'Jacobs brand colours', label: 'Orange  P4 → P1 → P2 → P3', anchors: ['#922700', '#FF6100', '#FF8600', '#FFCA8F'] },
+  { id: 'green', group: 'Jacobs brand colours', label: 'Green  P4 → P1 → P2 → P3', anchors: ['#036949', '#007D55', '#0AD287', '#78FAC8'] },
+  ...BRAND_NEUTRAL,
   { id: 'diff', group: 'Diverging', label: 'Difference  blue ↔ red', type: 'diverging', anchors: ['#1F3AB5', '#4FA8FB', '#E5E5E5'], anchorsB: ['#E5E5E5', '#F35A69', '#821131'] },
   { id: 'blueorange', group: 'Diverging', label: 'Difference  blue ↔ orange', type: 'diverging', anchors: ['#1F3AB5', '#4FA8FB', '#E5E5E5'], anchorsB: ['#E5E5E5', '#FF9735', '#922700'] },
   { id: 'chroma', group: 'Chroma.js helper', label: 'Default  sequential', anchors: ['#00429D', '#96FFEA', '#FFFFE0'] },

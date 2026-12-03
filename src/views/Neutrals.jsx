@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { StepChart } from '../components/charts.jsx';
-import { EXAMPLES } from '../components/examples.jsx';
+import Examples from '../components/examples/index.jsx';
 import { Icon, Mark, Segmented } from '../components/ui.jsx';
 import { fmtLc, fmtRatio } from '../lib/contrast.js';
 import { FLOOD } from '../lib/flood.js';
@@ -53,12 +53,8 @@ export default function Neutrals({ picked, onPick, onOpen }) {
       <header><h2>Neutrals</h2><span className="cap">Read from the Flood design skill’s tokens.css. Figures under each stop test it as body text on the shell.</span></header>
       <p className="cap">The canvas is the well and the shell sits above it. Dark follows the Pluto concept: a #161616 well under a #222222 shell. Light keeps a softer well.</p>
 
-      {EXAMPLES.map(([title, note, Example]) => (
-        <div key={title} className="ramp">
-          <header><h3>{title}</h3><span className="cap">{note}</span></header>
-          <div className="cols cols--ex"><Example theme="dark" title={title} /><Example theme="light" title={title} /></div>
-        </div>
-      ))}
+      <p className="cap">These work. Dark and light share one state, so using either moves both.</p>
+      <Examples />
 
       {ramp(FLOOD.neutrals[1], 'dark')}
       {ramp(FLOOD.neutrals[0], 'light')}
