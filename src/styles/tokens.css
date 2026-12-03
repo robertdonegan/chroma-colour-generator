@@ -816,7 +816,7 @@
   --action-danger-hover:    var(--red-900);
   --action-danger-pressed:  var(--red-1000);
   --action-danger-text:     var(--ui-dark-neutral-500);
-  --action-disabled:        var(--ui-dark-neutral-1000);
+  --action-disabled:        var(--ui-dark-neutral-500);   /* #333333, so --text-disabled reads on it */
 
   /* text */
   --text-primary:       var(--ui-light-neutral-200);  /* #FAFAFA */
