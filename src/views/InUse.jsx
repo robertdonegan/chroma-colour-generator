@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useWidth } from '../components/charts.jsx';
 import { hexOf } from '../lib/color.js';
 import { simulate } from '../lib/cvd.js';
+import { CrossSection, Properties, Scatter, Scenarios, Timeline } from './InUseCharts.jsx';
 
 // A made-up valley: a meandering channel, a side stream and some floodplain relief.
 // Returns depth in metres, or null for dry ground.
@@ -131,6 +132,7 @@ export default function InUse({ steps: given, type, vision }) {
     () => (stroke ? steps.map((s) => hexOf(simulate([s.fallback[0] * 0.8, s.fallback[1] * 0.9, s.fallback[2] * 0.9], vision))) : null),
     [steps, stroke, vision]
   );
+  const div = type === 'diverging';
   return (
     <section className="block">
       <header>
@@ -144,6 +146,15 @@ export default function InUse({ steps: given, type, vision }) {
         <Bars colours={colours} strokes={strokes} />
         <Heat colours={colours} strokes={strokes} type={type} />
       </div>
+      <div className="cols">
+        <CrossSection colours={colours} strokes={strokes} div={div} />
+        <Timeline colours={colours} strokes={strokes} div={div} />
+      </div>
+      <div className="cols">
+        <Scenarios colours={colours} strokes={strokes} />
+        <Scatter colours={colours} strokes={strokes} div={div} />
+      </div>
+      <Properties colours={colours} strokes={strokes} div={div} />
     </section>
   );
 }

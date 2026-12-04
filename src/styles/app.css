@@ -244,6 +244,13 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--action-primary
 .bars__c:hover .bars__b, .heat span:hover { outline: 1px solid var(--text-primary); }
 .heat { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--spacing-xxs); }
 .heat span { height: 24px; border: 1px solid; border-radius: var(--radius-xxs); }
+.stack { display: grid; gap: var(--spacing-xs); }
+.stack__r { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--spacing-s); align-items: center; }
+.stack__b { display: flex; height: 22px; }
+.stack__b span { border: 1px solid; border-width: 1px 0; min-width: 0; }
+.stack__b span:hover, .props span:hover { outline: 1px solid var(--text-primary); }
+.props { display: grid; gap: 2px; }
+.props span { height: 22px; border: 1px solid; border-radius: var(--radius-xxs); }
 .heat b { text-align: center; font-weight: var(--fw-regular); }
 
 /* ---------- usable stops ---------- */

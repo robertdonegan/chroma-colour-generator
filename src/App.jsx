@@ -17,12 +17,12 @@ import Vision from './views/Vision.jsx';
 
 const MODES = [
   ['build', 'Build', 'fill-gradient'],
-  ['contrast', 'Contrast', 'review'],
+  ['contrast', 'Contrast', 'invert-selection'],
   ['stops', 'Usable stops', 'analytics'],
   ['vision', 'Colour vision', 'visible'],
   ['use', 'In use', '2d-flood-map-mono'],
-  ['flood', 'Flood steps', 'layers'],
-  ['neutrals', 'Neutrals', 'blend-mode'],
+  ['flood', 'Flood steps', 'timesteps'],
+  ['neutrals', 'Neutrals', 'refh-mono'],
   ['method', 'Method', 'information'],
 ];
 
