@@ -40,7 +40,7 @@ function MapView({ colours, type }) {
         const v = at(x / w, y / h);
         if (v != null) {
           ctx.fillStyle = colours[classOf(v)];
-          ctx.fillRect(x, y, 4, 4);
+          ctx.fillRect(x, y, 3, 3);
         }
       }
     }

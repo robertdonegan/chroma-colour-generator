@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useWidth } from '../components/charts.jsx';
 
 // Every chart works in t, 0 to 1 across the palette, so it suits sequential and diverging alike.
@@ -16,7 +16,6 @@ export function CrossSection({ colours, strokes, div }) {
   const cols = 48;
   const ground = (u) => 0.18 + 0.55 * Math.pow(Math.abs(u - 0.5) * 2, 1.6) + 0.04 * Math.sin(u * 40);
   const level = 0.62;
-  const bandH = (level - 0.1) / n;
   const top = 10;
   const ih = h - top - 18;
   const yOf = (v) => top + ih - v * ih;
@@ -27,19 +26,22 @@ export function CrossSection({ colours, strokes, div }) {
       <figcaption><span>Cross-section at peak</span><span className="cap mono">m AOD, demo data</span></figcaption>
       <div className="chart__plot" onMouseLeave={() => setTip(null)}>
         <svg width={w} height={h} role="img" aria-label="Valley cross-section with water depth shaded by the palette">
+          <path d={path} fill="var(--surface-3, #8884)" stroke="var(--text-secondary)" strokeWidth="1.25" pointerEvents="none" />
           {Array.from({ length: cols }, (_, i) => {
             const u = (i + 0.5) / cols;
             const g = ground(u);
             if (g >= level) return null;
-            const depth = level - g;
-            const t = depth / (level - 0.18);
+            const t = (level - g) / (level - 0.18);
             const k = pick(colours, t);
+            // Insets keep 1px clear of the neighbouring bars and the ground; the stroke sits inside.
+            const top = yOf(level) + 1.5;
+            const bottom = yOf(g) - 2;
+            if (bottom <= top) return null;
             return (
-              <rect key={i} x={(i / cols) * w} width={w / cols + 0.5} y={yOf(level)} height={yOf(g) - yOf(level)}
+              <rect key={i} x={(i / cols) * w + 1.5} width={w / cols - 2} y={top} height={bottom - top}
                 fill={colours[k]} stroke={strokes ? strokes[k] : 'none'} strokeWidth="1" onMouseEnter={() => setTip({ x: u * w, t })} />
             );
           })}
-          <path d={path} fill="var(--surface-3, #8884)" stroke="var(--text-secondary)" strokeWidth="1.25" pointerEvents="none" />
           <line x1="0" x2={w} y1={yOf(level)} y2={yOf(level)} stroke="var(--text-secondary)" strokeDasharray="3 3" pointerEvents="none" />
           <text x="4" y={yOf(level) - 4} className="mono cap" fill="var(--text-secondary)" fontSize="10">peak level</text>
         </svg>
@@ -92,11 +94,33 @@ export function Scatter({ colours, strokes, div }) {
   const m = { l: 34, r: 8, t: 8, b: 22 };
   const iw = w - m.l - m.r;
   const ih = h - m.t - m.b;
-  const pts = Array.from({ length: 90 }, (_, i) => {
-    const t = clamp(noise(i, 1) * 0.95 + 0.02);
-    const v = Math.min(1, 0.08 + 0.7 * Math.pow(t, 0.8) * (0.6 + 0.8 * noise(i, 2)) + 0.12 * noise(i, 3));
-    return { t, v };
-  });
+  const pts = useMemo(() => {
+    const out = Array.from({ length: 90 }, (_, i) => {
+      const t = clamp(noise(i, 1) * 0.95 + 0.02);
+      const v = Math.min(1, 0.08 + 0.7 * Math.pow(t, 0.8) * (0.6 + 0.8 * noise(i, 2)) + 0.12 * noise(i, 3));
+      return { t, v, px: t * iw, py: v * ih };
+    });
+    // Push overlapping points apart until at least 1px of space shows between neighbours (r = 5).
+    for (let pass = 0; pass < 40; pass++) {
+      let moved = false;
+      for (let a = 0; a < out.length; a++) {
+        for (let b = a + 1; b < out.length; b++) {
+          const dx = out[b].px - out[a].px;
+          const dy = out[b].py - out[a].py;
+          const d = Math.hypot(dx, dy) || 0.01;
+          if (d < 11.5) {
+            const k = (11.5 - d) / 2 / d;
+            const [ux, uy] = d === 0.01 ? [1, 0] : [dx * k, dy * k];
+            out[a].px -= ux; out[a].py -= uy; out[b].px += ux; out[b].py += uy;
+            moved = true;
+          }
+        }
+      }
+      out.forEach((p) => { p.px = Math.max(5, Math.min(iw - 5, p.px)); p.py = Math.max(5, Math.min(ih - 5, p.py)); });
+      if (!moved) break;
+    }
+    return out;
+  }, [iw, ih]);
   return (
     <figure className="chart" ref={box}>
       <figcaption><span>Depth against velocity</span><span className="cap mono">sampled points, demo data</span></figcaption>
@@ -109,13 +133,13 @@ export function Scatter({ colours, strokes, div }) {
           {pts.map((p, i) => {
             const k = pick(colours, p.t);
             return (
-              <circle key={i} cx={m.l + p.t * iw} cy={m.t + ih - p.v * ih} r="5" fill={colours[k]} stroke={strokes ? strokes[k] : 'none'} strokeWidth="1"
+              <circle key={i} cx={m.l + p.px} cy={m.t + ih - p.py} r="5" fill={colours[k]} stroke={strokes ? strokes[k] : 'none'} strokeWidth="1"
                 onMouseEnter={() => setTip(p)} />
             );
           })}
         </svg>
         {tip && (
-          <div className="tip" style={{ left: Math.min(m.l + tip.t * iw + 10, w - 130), top: Math.max(0, m.t + ih - tip.v * ih - 30) }}>
+          <div className="tip" style={{ left: Math.min(m.l + tip.px + 10, w - 130), top: Math.max(0, m.t + ih - tip.py - 30) }}>
             <span className="mono">{label(tip.t, div)}, {(tip.v * 3).toFixed(1)} m/s</span>
           </div>
         )}
@@ -140,7 +164,7 @@ export function Timeline({ colours, strokes, div }) {
   const x = (i) => m.l + (i / (steps - 1)) * iw;
   const y = (t) => m.t + ih - t * ih;
   const line = series.map((t, i) => (i ? 'L' : 'M') + x(i) + ',' + y(t)).join('');
-  const bw = iw / steps + 0.5;
+  const bw = iw / steps - 1;
   return (
     <figure className="chart" ref={box}>
       <figcaption><span>Depth through the event</span><span className="cap mono">hours, demo data</span></figcaption>

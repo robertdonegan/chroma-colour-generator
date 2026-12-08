@@ -235,7 +235,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--action-primary
 .anchor { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
 .tip { position: absolute; z-index: 5; padding: var(--spacing-xs) var(--spacing-s); background: var(--surface-1-invert); color: var(--text-invert); border-radius: var(--radius-float-s); box-shadow: var(--shadow-float); pointer-events: none; white-space: nowrap; }
 .map { border: 1px solid var(--border-primary); overflow: hidden; }
-.legend { display: flex; margin-top: var(--spacing-s); max-width: 640px; }
+.legend { display: flex; gap: 1px; margin-top: var(--spacing-s); max-width: 640px; }
 .legend > span { flex: 1; min-width: 0; font-size: var(--fs-xxs); color: var(--text-secondary); }
 .legend i { display: block; height: 12px; margin-bottom: var(--spacing-xxs); }
 .bars { display: flex; gap: var(--spacing-xxs); height: 176px; }
@@ -246,8 +246,8 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--action-primary
 .heat span { height: 24px; border: 1px solid; border-radius: var(--radius-xxs); }
 .stack { display: grid; gap: var(--spacing-xs); }
 .stack__r { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--spacing-s); align-items: center; }
-.stack__b { display: flex; height: 22px; }
-.stack__b span { border: 1px solid; border-width: 1px 0; min-width: 0; }
+.stack__b { display: flex; gap: 1px; height: 22px; }
+.stack__b span { border: 1px solid; min-width: 0; }
 .stack__b span:hover, .props span:hover { outline: 1px solid var(--text-primary); }
 .props { display: grid; gap: 2px; }
 .props span { height: 22px; border: 1px solid; border-radius: var(--radius-xxs); }
